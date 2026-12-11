@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 474">
+  <title>Условная схема района</title>
+  <rect width="680" height="474" fill="#FFF9EE"/>
+  <g fill="#F5B7D1" stroke="#283FB7" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M0 0h90l33 87-76 41-47-10zm120 0h122l-14 68-76 14zm153 0h182l17 59-85 46-113-26zm219 0h188v64l-145 34zm188 99v125l-99-17-34-76zm0 163v95l-93 34-78-47 52-103zm0 132v80H563l40-53zm-156 80H406l-7-65 76-44 97 50zm-152 0H224l29-48 103-8zm-184 0h-71l5-90 87-39 16 72zm-104 0H0V356l88 26zm-84-157V156l68 14 80-43 52 54-56 95-76 53zm244-146 53-56 93 27 92-47 45 113-58 110-92 50-109 13-22-81-67-26zm-91 131 65 21-114 31-34-15z"/>
+  </g>
+  <g fill="#FCDF53" stroke="#283FB7" stroke-width="2.5" stroke-linejoin="round">
+    <path d="m120 218 31-52 20 21-35 57zm409 54 18-34 70 15 11 43-34 27-73-28zM286 327l56 2 17 37-76 6zM52 56l20-29 26 58-43 24z"/>
+  </g>
+  <path d="M331 263c-24-20-53-48-53-83a53 53 0 1 1 106 0c0 35-31 63-53 83Z" fill="#283FB7" stroke="#FFF9EE" stroke-width="7"/>
+  <path d="M309 192v-37h45v38h-13v-24h-18v23z" fill="#FFF9EE"/>
+  <circle cx="331" cy="275" r="6" fill="#283FB7"/>
+  <g transform="translate(602 53)" fill="none" stroke="#283FB7" stroke-width="3" stroke-linecap="round">
+    <path d="M0 36 12 0l11 36-11-8z"/><path d="M12 0v28"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T17:15:29.097Z",
+        "reason": "Agent: remaining four reports are full-bleed sections with actual inner gutters from .wrap and vertical spacing from .section or .hero-inner. Menu row padding is fixed separately."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T17:15:44.731Z",
+        "reason": "User brief: #FFF9EE is the specified brand milk color in the five-color system, paired with cobalt, pink and lemon."
+      }
+    ]
+  }
+}

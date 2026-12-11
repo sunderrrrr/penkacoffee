@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FFF9EE" />
+    <meta
+      name="description"
+      content="Меню «ПЕНКА!»: эспрессо, фильтр, авторские напитки и выпечка. Часы работы и ориентир у метро «Октябрьская» в Москве."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta
+      property="og:title"
+      content="ПЕНКА! - Хороший кофе. Хорошие странности"
+    />
+    <meta
+      property="og:description"
+      content="Капучино, апельсиновый эспрессо-тоник, банановый флэт и малиновая матча. Посмотри меню «ПЕНКА!»."
+    />
+    <meta property="og:image" content="assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Розовый плакат «ПЕНКА!» с кобальтовым стаканом кофе"
+    />
+    <title>ПЕНКА! - Хороший кофе. Хорошие странности</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <script defer src="map.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="home-link"
+          href="#top"
+          aria-label="«ПЕНКА!», в начало страницы"
+        >
+          <img src="assets/penka.svg" width="863" height="215" alt="" />
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+          <a href="#menu"><span>Меню</span></a>
+          <a href="#about"><span>О нас</span></a>
+          <a href="#visit"><span>Где мы</span></a>
+        </nav>
+        <a class="button header-cta" href="#visit"
+          >Заглянуть <span aria-hidden="true">↗</span></a
+        >
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Открыть навигацию"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <div class="hero-meta">
+            <p>Авторская городская кофейня</p>
+            <p>Москва / 08:00-22:00</p>
+          </div>
+          <div class="hero-art">
+            <svg
+              class="hero-logo"
+              viewBox="0 0 863 215"
+              role="img"
+              aria-label="ПЕНКА!"
+            >
+              <g
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-linejoin="round"
+                stroke-width="9"
+              >
+                <g>
+                  <path
+                    d="M24 181Q16 124 16 48Q15 36 25 32Q84 16 145 22Q154 23 155 32L158 176Q159 188 149 190L119 194Q108 195 108 184L104 74Q103 67 96 68L73 70Q66 70 66 78L68 177Q68 191 58 193L34 196Q25 196 24 181Z"
+                    transform="rotate(-5 85 105)"
+                  />
+                </g>
+                <g>
+                  <path
+                    d="M178 37Q228 28 297 34Q308 35 307 45L305 70Q303 79 294 79L231 78L230 101L277 102Q285 102 285 111L285 130Q284 137 274 137L229 138L230 159L296 156Q305 156 306 164L307 187Q307 196 295 198Q226 204 179 198Q171 197 172 186L170 49Q170 39 178 37Z"
+                    transform="translate(4 0) rotate(3 240 110)"
+                  />
+                </g>
+                <g>
+                  <path
+                    d="M323 31Q322 20 333 20L363 20Q376 21 376 34L375 81L408 80L410 31Q410 17 422 18L453 21Q463 22 463 32L464 177Q464 190 451 192L422 191Q410 190 409 178L408 128L376 128L376 181Q376 189 367 190L332 191Q321 190 321 178Z"
+                    transform="translate(10 0) rotate(-3 390 106)"
+                  />
+                </g>
+                <g>
+                  <path
+                    d="M485 36Q486 25 497 25L523 27Q536 27 535 41L532 85L572 33Q578 26 589 27L614 31Q626 32 618 43L573 106L621 175Q631 191 616 193L584 196Q573 195 566 186L531 138L531 181Q531 194 521 194L489 193Q478 192 478 179Z"
+                    transform="translate(16 0) rotate(4 550 110)"
+                  />
+                </g>
+                <g>
+                  <path
+                    fill-rule="evenodd"
+                    d="M616 183Q628 119 654 39Q658 25 671 24L711 22Q726 22 730 38Q745 95 759 175Q761 187 751 189L727 195Q716 197 714 188L705 156L664 157L655 189Q652 198 642 198L624 196Q615 195 616 183ZM674 116L698 116L689 72L685 72Z"
+                    transform="translate(36 0) rotate(-4 691 108)"
+                  />
+                </g>
+                <g>
+                  <path
+                    d="M751 23Q750 14 759 14L780 16Q789 17 787 28L782 124Q781 135 773 136L757 136Q747 135 748 124ZM750 155Q766 145 778 154Q790 162 784 179Q778 193 760 189Q745 188 745 174Q744 163 750 155Z"
+                    transform="translate(55 0) rotate(4 768 100)"
+                  />
+                </g>
+              </g>
+            </svg>
+            <div class="hero-cup">
+              <div class="cup-object">
+                <img
+                  class="cup-photo"
+                  src="assets/cup.webp"
+                  width="890"
+                  height="1105"
+                  fetchpriority="high"
+                  alt="Кобальтовый стакан «ПЕНКА!» с молочной пеной"
+                />
+                <img
+                  class="cup-logo ink-cream"
+                  src="assets/penka.svg"
+                  width="863"
+                  height="215"
+                  alt=""
+                />
+              </div>
+            </div>
+            <div class="hero-burst" aria-label="Вот это!">
+              <svg viewBox="0 0 188 151" aria-hidden="true">
+                <path
+                  d="M92 2 110 30 157 12 150 45 185 48 164 72 187 101 148 105 145 142 112 125 82 149 73 120 31 139 34 106 2 100 23 76 8 50 42 46 37 15 73 31Z"
+                />
+              </svg>
+              <span aria-hidden="true">ВОТ<br />ЭТО!</span>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <h1 id="hero-title">Хороший кофе.<br />Хорошие странности</h1>
+            <p>Любимая классика и авторские напитки</p>
+            <div class="hero-actions">
+              <a class="button" href="#menu"
+                >Смотреть меню <span aria-hidden="true">↘</span></a
+              >
+              <a class="text-link" href="#visit">Где мы</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="specials section" aria-labelledby="specials-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="specials-title">
+              А если<br class="wide-break" />
+              попробовать?
+            </h2>
+            <p>Апельсин, банан и малина в трёх напитках</p>
+          </div>
+          <div class="grid specials-grid">
+            <figure class="drink drink-lead">
+              <div class="photo tonic">
+                <img
+                  src="assets/tonic.webp"
+                  alt="В высокий стакан с апельсиновым тоником и льдом вливают эспрессо"
+                  width="1040"
+                  height="1120"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <h3>Апельсиновый эспрессо-тоник</h3>
+                <p>
+                  Эспрессо с апельсином, тоником и льдом. Пузырьки тоника,
+                  цитрус и лёгкая кофейная горчинка.
+                </p>
+                <p class="product-price">350 мл / 390 ₽</p>
+              </figcaption>
+            </figure>
+            <div class="drink-side">
+              <figure class="drink">
+                <div class="photo banana">
+                  <img
+                    src="assets/banana.webp"
+                    alt="Банановый флэт в прозрачном стакане на лимонном фоне"
+                    width="900"
+                    height="630"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <h3>Банановый флэт</h3>
+                  <p>
+                    Двойной эспрессо, молоко и банан. Плотный и мягкий, с
+                    банановой сладостью.
+                  </p>
+                  <p class="product-price">250 мл / 390 ₽</p>
+                </figcaption>
+              </figure>
+              <figure class="drink">
+                <div class="photo matcha">
+                  <img
+                    src="assets/matcha.webp"
+                    alt="Зелёная матча с молоком и малиновым пюре на розовом фоне"
+                    width="900"
+                    height="630"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <h3>Малиновая матча</h3>
+                  <p>
+                    Матча с молоком и малиновым пюре. Мягкая молочная текстура,
+                    травянистый вкус и ягодная кислинка.
+                  </p>
+                  <p class="product-price">350 мл / 420 ₽</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <a class="button button-yellow" href="#menu-strange" data-menu-jump
+            >К авторским напиткам <span aria-hidden="true">↘</span></a
+          >
+        </div>
+      </section>
+
+      <section class="menu section" id="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <h2 id="menu-title">Меню</h2>
+          <div class="menu-tabs" aria-label="Категории меню" hidden>
+            <button type="button" id="tab-base" aria-controls="menu-base">
+              Классика
+            </button>
+            <button type="button" id="tab-strange" aria-controls="menu-strange">
+              Авторские
+            </button>
+            <button type="button" id="tab-pastry" aria-controls="menu-pastry">
+              К кофе
+            </button>
+          </div>
+          <div class="menu-panels">
+            <section class="grid menu-panel" id="menu-base">
+              <div class="menu-list">
+                <h3 class="category-name">Классика</h3>
+                <ul>
+                  <li>
+                    <div>
+                      <h4>Эспрессо</h4>
+                      <p>40 мл</p>
+                    </div>
+                    <b>180 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Американо</h4>
+                      <p>250 мл</p>
+                    </div>
+                    <b>220 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Капучино</h4>
+                      <p>250 мл</p>
+                    </div>
+                    <b>280 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Флэт уайт</h4>
+                      <p>200 мл</p>
+                    </div>
+                    <b>310 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Латте</h4>
+                      <p>300 мл</p>
+                    </div>
+                    <b>300 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Фильтр</h4>
+                      <p>250 мл</p>
+                    </div>
+                    <b>250 ₽</b>
+                  </li>
+                </ul>
+              </div>
+              <div class="photo menu-photo">
+                <img
+                  src="assets/coffee.webp"
+                  alt="Капучино с латте-артом на кобальтовом блюдце"
+                  width="820"
+                  height="820"
+                  loading="lazy"
+                />
+              </div>
+            </section>
+            <section class="grid menu-panel" id="menu-strange">
+              <div class="menu-list">
+                <h3 class="category-name">Авторские</h3>
+                <ul>
+                  <li>
+                    <div>
+                      <h4>Апельсиновый эспрессо-тоник</h4>
+                      <p>350 мл · Эспрессо, апельсин, тоник и лёд</p>
+                    </div>
+                    <b>390 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Банановый флэт</h4>
+                      <p>250 мл · Двойной эспрессо, молоко и банан</p>
+                    </div>
+                    <b>390 ₽</b>
+                  </li>
+                  <li>
+                    <div>
+                      <h4>Малиновая матча</h4>
+                      <p>350 мл · Матча, молоко и малиновое пюре</p>
+                    </div>
+                    <b>420 ₽</b>
+                  </li>
+                </ul>
+              </div>
+              <div class="photo menu-photo">
+                <img
+                  src="assets/strange.webp"
+                  alt="Банановый флэт, апельсиновый эспрессо-тоник и малиновая матча"
+                  width="820"
+                  height="690"
+                  loading="lazy"
+                />
+              </div>
+            </section>
+            <section class="grid menu-panel" id="menu-pastry">
+              <div class="menu-list">
+                <h3 class="category-name">К кофе</h3>
+                <ul>
+                  <li>
+                    <div><h4>Круассан</h4></div>
+                    <b>190 ₽</b>
+                  </li>
+                  <li>
+                    <div><h4>Булочка с корицей</h4></div>
+                    <b>250 ₽</b>
+                  </li>
+                  <li>
+                    <div><h4>Шоколадное печенье</h4></div>
+                    <b>170 ₽</b>
+                  </li>
+                  <li>
+                    <div><h4>Банановый хлеб</h4></div>
+                    <b>260 ₽</b>
+                  </li>
+                </ul>
+              </div>
+              <div class="photo menu-photo">
+                <img
+                  src="assets/pastry.webp"
+                  alt="Круассан, печенье и банановый хлеб на синем подносе"
+                  width="820"
+                  height="820"
+                  loading="lazy"
+                />
+              </div>
+            </section>
+          </div>
+          <ul class="extras" aria-label="Дополнения к напиткам">
+            <li>Альтернативное молоко <b>+60 ₽</b></li>
+            <li>Дополнительная порция эспрессо <b>+80 ₽</b></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <div class="wrap grid about-grid">
+          <div class="about-copy">
+            <p class="section-label">Что за «ПЕНКА!»?</p>
+            <h2 id="about-title">Кофе без серьёзного лица</h2>
+            <p>
+              Из классики у нас фильтр, капучино и флэт уайт. К ним можно взять
+              круассан или банановый хлеб. Если хочется сменить вкус, попробуй
+              эспрессо-тоник с апельсином или матчу с малиной.
+            </p>
+            <p>
+              Можно взять кофе по дороге или сесть за столик с другом. За чашкой
+              можно обсудить планы на день, а можно полчаса говорить о всякой
+              ерунде. Оба варианта нам нравятся.
+            </p>
+          </div>
+          <figure class="mascot">
+            <div class="mascot-art">
+              <img
+                class="pukh-fallback"
+                src="assets/pukh.svg"
+                width="440"
+                height="382"
+                alt="Пух, оживший кусочек молочной пены"
+              />
+              <button
+                type="button"
+                class="pukh"
+                aria-label="Сплющить Пуха"
+                aria-describedby="pukh-hint"
+                hidden
+              >
+                <svg
+                  class="pukh-normal"
+                  viewBox="0 0 440 382"
+                  aria-hidden="true"
+                >
+                  <g
+                    fill="none"
+                    stroke="#283FB7"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M83 183C59 195 42 204 28 186m1 1-13 2m12-2-7-12m9 12 4-12M356 172c30 7 47-3 51-27m0 1 11-9m-11 9 2-17m-3 17-11-8"
+                    />
+                    <path
+                      d="M154 294c6 19 3 35-6 50-16 0-23 4-27 13 14 7 28 10 43 2 12-16 20-37 23-58m69-4c-4 23 3 44 14 58 14 8 31 9 45 4-3-12-17-16-30-16-5-12-6-27-4-46"
+                    />
+                    <path
+                      fill="#FFF9EE"
+                      d="M111 272c-41 0-70-26-63-62 3-16 13-27 25-35-20-19-24-49-5-71 15-17 42-20 61-16 9-35 33-60 65-61 25-1 48 10 60 34 27-26 71-23 94 0 15 15 19 33 17 53 24 6 40 22 40 46 0 21-10 38-27 48 14 26 5 54-21 70-18 11-37 12-60 7-17 23-43 34-66 32-19-2-38-11-48-23-26 15-63 7-72-22Z"
+                    />
+                  </g>
+                  <g class="pukh-expression">
+                    <g
+                      class="pukh-face"
+                      fill="#283FB7"
+                      transform="rotate(-4 230 180)"
+                    >
+                      <g fill="#FFF9EE" stroke="#283FB7" stroke-width="4">
+                        <ellipse cx="187" cy="158" rx="17" ry="25" />
+                        <ellipse cx="250" cy="155" rx="17" ry="25" />
+                      </g>
+                      <g class="pukh-pupils">
+                        <ellipse cx="187" cy="158" rx="8" ry="15" />
+                        <ellipse cx="250" cy="155" rx="8" ry="15" />
+                      </g>
+                      <path
+                        fill="none"
+                        stroke="#283FB7"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        d="M200 198q19 21 40-3"
+                      />
+                    </g>
+                    <g
+                      class="pukh-squished"
+                      fill="none"
+                      stroke="#283FB7"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m174 147 24 13-23 11m86-26-21 14 23 12" />
+                      <ellipse cx="220" cy="202" rx="12" ry="16" />
+                    </g>
+                  </g>
+                </svg>
+              </button>
+              <p class="pukh-hint" id="pukh-hint" hidden>
+                Нажми на Пуха
+                <svg
+                  viewBox="0 0 53 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M51 18C36 22 17 20 3 6m0 0 13 1M3 6l4 14" />
+                </svg>
+              </p>
+              <p class="pukh-reply" role="status"></p>
+            </div>
+            <figcaption>
+              <h3>А это Пух</h3>
+              <p>Сбежал из капучино</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="atmosphere section" aria-labelledby="atmosphere-title">
+        <div class="wrap">
+          <p class="section-label">В кофейне</p>
+          <h2 id="atmosphere-title">
+            Здесь хорошо<br class="wide-break" />
+            задержаться
+          </h2>
+          <div class="grid atmosphere-grid">
+            <div class="photo interior">
+              <img
+                src="assets/interior.webp"
+                alt="Кобальтовая барная стойка, стальная столешница и молочные стены кофейни"
+                width="1200"
+                height="940"
+                loading="lazy"
+              />
+            </div>
+            <div class="atmosphere-side">
+              <div class="photo process">
+                <img
+                  src="assets/barista.webp"
+                  alt="Бариста вливает молоко в чашку кофе"
+                  width="780"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div class="photo guests">
+                <img
+                  src="assets/guests.webp"
+                  alt="Двое гостей разговаривают за столиком с кофе"
+                  width="780"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <p class="atmosphere-quote">
+              Забежать на пять минут.<br />Остаться на час. Тут как пойдёт
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="visit section" id="visit" aria-labelledby="visit-title">
+        <div class="wrap">
+          <h2 id="visit-title">Ну что, по пенке?</h2>
+          <div class="grid visit-grid">
+            <div class="visit-copy">
+              <p class="city">Москва</p>
+              <p class="visit-address">
+                <strong>Крымский Вал, 9</strong><br />м. «Октябрьская» · 3-4
+                минуты пешком
+              </p>
+              <p class="hours">Каждый день<br />08:00-22:00</p>
+              <p class="visit-phone"><strong>+7 (495) 000-24-26</strong></p>
+              <p>Ориентир - Парк Горького</p>
+              <details class="visit-details">
+                <summary class="button">
+                  Как добраться <span aria-hidden="true">↘</span>
+                </summary>
+                <p>
+                  От выхода № 2 из метро «Октябрьская» иди по Крымскому Валу в
+                  сторону Крымского моста.
+                </p>
+              </details>
+            </div>
+            <figure class="map">
+              <div class="map-frame">
+                <div
+                  class="map-canvas"
+                  role="region"
+                  aria-label="Карта: «ПЕНКА!» и метро «Октябрьская»"
+                ></div>
+                <p class="map-status" role="status" hidden></p>
+                <template class="map-fallback">
+                  <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=37.5988%2C55.7284%2C37.6113%2C55.7358&amp;layer=mapnik&amp;marker=55.731430%2C37.603370"
+                    title="Карта Москвы: Крымский Вал, 9"
+                    referrerpolicy="no-referrer"
+                  ></iframe>
+                </template>
+                <noscript>
+                  <p class="map-status">
+                    Крымский Вал, 9. Адрес можно открыть по ссылке под картой.
+                  </p>
+                </noscript>
+              </div>
+              <figcaption class="map-footer">
+                <a
+                  class="text-link"
+                  href="https://www.openstreetmap.org/?mlat=55.731430&amp;mlon=37.603370#map=16/55.731430/37.603370"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Открыть Крымский Вал, 9 на карте</a
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="order section" id="order" aria-labelledby="order-title">
+        <div class="wrap order-inner">
+          <div class="order-copy">
+            <h2 id="order-title">Форма заявки</h2>
+            <p>
+              Выбери позиции из меню и укажи время, к которому ты придешь за
+              своим кофе
+            </p>
+          </div>
+          <button
+            class="button order-open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="order-dialog"
+            disabled
+          >
+            Заполнить заявку <span aria-hidden="true">↗</span>
+          </button>
+          <noscript><p>Чтобы заполнить заявку, включи JavaScript.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="order-dialog"
+      id="order-dialog"
+      aria-labelledby="order-dialog-title"
+    >
+      <div class="order-dialog-head">
+        <h2 id="order-dialog-title">Данные заявки</h2>
+        <button class="order-close" type="button" aria-label="Закрыть заявку">
+          ×
+        </button>
+      </div>
+      <form class="order-form" method="post">
+        <fieldset class="order-fields" disabled>
+          <legend class="visually-hidden">Позиции, время и контакты</legend>
+          <label
+            >Имя
+            <input
+              name="name"
+              type="text"
+              autocomplete="given-name"
+              maxlength="80"
+              required
+              autofocus
+            />
+          </label>
+          <label
+            >Телефон
+            <input
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="32"
+              required
+            />
+          </label>
+          <label
+            >К какому времени
+            <input
+              name="pickup"
+              type="time"
+              min="08:00"
+              max="22:00"
+              aria-describedby="pickup-hours"
+              required
+            />
+            <span class="order-field-note" id="pickup-hours">08:00-22:00</span>
+          </label>
+          <div class="order-wide">
+            <details class="order-picker">
+              <summary class="button">
+                Выбрать из меню <span aria-hidden="true">↘</span>
+              </summary>
+              <div class="order-options"></div>
+            </details>
+            <p class="order-selection" aria-live="polite">
+              Позиции пока не выбраны
+            </p>
+          </div>
+          <label class="order-wide">
+            <span
+              >Комментарий
+              <small class="order-field-note">по желанию</small></span
+            >
+            <textarea name="comment" rows="2" maxlength="500"></textarea>
+          </label>
+          <div class="order-wide">
+            <button class="button" type="submit">
+              Проверить заявку <span aria-hidden="true">↗</span>
+            </button>
+            <p class="order-status" role="status"></p>
+          </div>
+        </fieldset>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <p>Хороший кофе.<br />Хорошие странности</p>
+          <nav aria-label="Навигация в подвале">
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+            <a href="#visit">Где мы</a>
+          </nav>
+          <p>Каждый день<br />08:00-22:00</p>
+        </div>
+        <a
+          class="footer-logo"
+          href="#top"
+          aria-label="«ПЕНКА!», в начало страницы"
+          ><img
+            class="ink-cream"
+            src="assets/penka.svg"
+            alt=""
+            width="863"
+            height="215"
+            loading="lazy"
+        /></a>
+        <div class="footer-bottom">
+          <p>
+            «ПЕНКА!» - проект вымышленной кофейни. Адрес указан как ориентир,
+            телефон условный
+          </p>
+          <a href="https://korotaev.space"
+            >Дизайн и разработка / K.Space <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
