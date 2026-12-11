@@ -363,10 +363,13 @@ orderForm.querySelector('.order-fields').disabled = false;
 orderOpen.disabled = false;
 
 if ('IntersectionObserver' in window) {
-  const cupVisibility = new IntersectionObserver(([entry]) => {
-    hero.classList.toggle('cup-offscreen', !entry.isIntersecting);
+  const animationVisibility = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle('is-offscreen', !isIntersecting);
+    });
   });
-  cupVisibility.observe(hero);
+  animationVisibility.observe(hero);
+  animationVisibility.observe(pukh);
 
   const appear = new IntersectionObserver(entries => {
     entries.forEach(({ target, isIntersecting }) => {
