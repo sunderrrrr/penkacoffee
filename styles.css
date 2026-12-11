@@ -14,7 +14,7 @@
 }
 @font-face {
   font-family: Unbounded;
-  src: url("assets/fonts/unbounded.ttf") format("truetype");
+  src: url("assets/fonts/unbounded.woff2") format("woff2");
   font-weight: 700 900;
   font-display: swap;
 }
@@ -89,9 +89,21 @@ h3, h4 { font-weight: 600; }
 .button:focus-visible { outline-color: var(--blue); }
 .button-yellow { background: var(--lemon); color: var(--blue); border-color: var(--lemon); }
 .button-yellow:focus-visible { outline-color: var(--lemon); }
-.button span { font-size: 1.16em; transition: translate 180ms var(--ease), rotate 180ms var(--ease); }
-.button:is(:hover, :focus-visible) span { translate: 2px 2px; }
-.header-cta:is(:hover, :focus-visible) span { translate: 2px -2px; }
+.icon-definitions { position: absolute; }
+.arrow-icon {
+  display: block;
+  width: 1.16em;
+  height: 1.16em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.button .arrow-icon { transition: translate 180ms var(--ease), rotate 180ms var(--ease); }
+.button:is(:hover, :focus-visible) .arrow-icon { translate: 2px 2px; }
+.header-cta:is(:hover, :focus-visible) .arrow-icon { translate: 2px -2px; }
 .text-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; font-size: .9375rem; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 @media (hover: hover) {
   .button:hover { background: var(--ink); border-color: var(--ink); color: var(--milk); }
@@ -137,7 +149,32 @@ h3, h4 { font-weight: 600; }
 .hero-logo > g > :nth-child(4) { --x: 16px; --y: -24px; --angle: 7deg; --delay: 72ms; }
 .hero-logo > g > :nth-child(5) { --x: 32px; --y: 32px; --angle: -7deg; --delay: 56ms; }
 .hero-logo > g > :nth-child(6) { --x: 50px; --y: -30px; --angle: 13deg; --delay: 125ms; }
-.hero-cup { z-index: 1; position: absolute; width: clamp(265px, 33vw, 496px); top: 18%; left: 47%; translate: 0 var(--cup-scroll-y, 0px); transform: rotate(10deg); transform-origin: center; animation: cup-in 800ms 30ms cubic-bezier(.24,.69,.32,1) both; }
+.hero-cup {
+  z-index: 1;
+  position: absolute;
+  width: clamp(265px, 33vw, 496px);
+  top: 18%;
+  left: 47%;
+  transform: translate3d(0, var(--cup-scroll-y, 0px), 0);
+  transition: transform 80ms ease-out;
+}
+.cup-entrance {
+  transform: rotate(10deg);
+  animation: cup-in 800ms 30ms cubic-bezier(.24,.69,.32,1) both;
+}
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 100px) {
+  .hero-cup {
+    transition: none;
+    animation: cup-scroll 1ms linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+    animation-range: 0px var(--cup-scroll-range, 100svh);
+  }
+}
+@keyframes cup-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--cup-scroll-range, 100svh) * 1.15)); }
+}
 .cup-object {
   position: relative;
   transform: translate(var(--cup-x, 0px), var(--cup-y, 0px)) rotate(var(--cup-turn, 0deg));
@@ -287,7 +324,7 @@ h3, h4 { font-weight: 600; }
 .visit-details { margin-top: 23px; }
 .visit-details summary { list-style: none; }
 .visit-details summary::-webkit-details-marker { display: none; }
-.visit-details[open] summary span { rotate: 180deg; }
+.visit-details[open] summary .arrow-icon { rotate: 180deg; }
 .visit-details[open] > p { animation: copy-in 220ms var(--ease) both; }
 .visit-details > p { font-size: .9375rem; max-width: 34ch; padding-top: 13px; }
 .map { grid-column: span 7; }
@@ -418,7 +455,7 @@ body:has(.order-dialog[open]) { overflow: hidden; }
 .order-wide { grid-column: 1 / -1; }
 .order-picker summary { list-style: none; }
 .order-picker summary::-webkit-details-marker { display: none; }
-.order-picker[open] summary span { rotate: 180deg; }
+.order-picker[open] summary .arrow-icon { rotate: 180deg; }
 .order-options { display: grid; gap: 16px; margin-top: 16px; }
 .order-category { min-width: 0; margin: 0; padding: 0; border: 0; }
 .order-category legend { margin-bottom: 4px; padding: 0; font-size: .9375rem; font-weight: 600; }
@@ -569,5 +606,5 @@ body:has(.order-dialog[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .photo:hover img, .home-link:is(:hover, :focus-visible) img, .footer-logo:is(:hover, :focus-visible) img { transform: none; }
-  .button:is(:hover, :focus-visible) span { translate: none; }
+  .button:is(:hover, :focus-visible) .arrow-icon { translate: none; }
 }

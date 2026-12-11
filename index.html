@@ -27,11 +27,20 @@
     />
     <title>ПЕНКА! - Хороший кофе. Хорошие странности</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="script.js"></script>
     <script defer src="map.js"></script>
   </head>
   <body>
+    <svg class="icon-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="arrow-up-right" viewBox="0 0 20 20">
+        <path d="M4 16 16 4M8 4h8v8" />
+      </symbol>
+      <symbol id="arrow-down-right" viewBox="0 0 20 20">
+        <path d="m4 4 12 12M8 16h8V8" />
+      </symbol>
+    </svg>
     <a class="skip-link" href="#main">К содержанию</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -48,7 +57,7 @@
           <a href="#visit"><span>Где мы</span></a>
         </nav>
         <a class="button header-cta" href="#visit"
-          >Заглянуть <span aria-hidden="true">↗</span></a
+          >Заглянуть <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-up-right" /></svg></a
         >
         <button
           class="nav-toggle"
@@ -122,22 +131,26 @@
               </g>
             </svg>
             <div class="hero-cup">
-              <div class="cup-object">
-                <img
-                  class="cup-photo"
-                  src="assets/cup.webp"
-                  width="890"
-                  height="1105"
-                  fetchpriority="high"
-                  alt="Кобальтовый стакан «ПЕНКА!» с молочной пеной"
-                />
-                <img
-                  class="cup-logo ink-cream"
-                  src="assets/penka.svg"
-                  width="863"
-                  height="215"
-                  alt=""
-                />
+              <div class="cup-entrance">
+                <div class="cup-object">
+                  <img
+                    class="cup-photo"
+                    src="assets/cup.webp"
+                    srcset="assets/cup-640.webp 640w, assets/cup.webp 890w"
+                    sizes="(max-width: 760px) clamp(173px, calc(60vw - 24px), 340px), clamp(265px, 33vw, 496px)"
+                    width="890"
+                    height="1105"
+                    fetchpriority="high"
+                    alt="Кобальтовый стакан «ПЕНКА!» с молочной пеной"
+                  />
+                  <img
+                    class="cup-logo ink-cream"
+                    src="assets/penka.svg"
+                    width="863"
+                    height="215"
+                    alt=""
+                  />
+                </div>
               </div>
             </div>
             <div class="hero-burst" aria-label="Вот это!">
@@ -154,7 +167,7 @@
             <p>Любимая классика и авторские напитки</p>
             <div class="hero-actions">
               <a class="button" href="#menu"
-                >Смотреть меню <span aria-hidden="true">↘</span></a
+                >Смотреть меню <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-down-right" /></svg></a
               >
               <a class="text-link" href="#visit">Где мы</a>
             </div>
@@ -233,7 +246,7 @@
             </div>
           </div>
           <a class="button button-yellow" href="#menu-strange" data-menu-jump
-            >К авторским напиткам <span aria-hidden="true">↘</span></a
+            >К авторским напиткам <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-down-right" /></svg></a
           >
         </div>
       </section>
@@ -562,7 +575,7 @@
               <p>Ориентир - Парк Горького</p>
               <details class="visit-details">
                 <summary class="button">
-                  Как добраться <span aria-hidden="true">↘</span>
+                  Как добраться <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-down-right" /></svg>
                 </summary>
                 <p>
                   От выхода № 2 из метро «Октябрьская» иди по Крымскому Валу в
@@ -621,7 +634,7 @@
             aria-controls="order-dialog"
             disabled
           >
-            Заполнить заявку <span aria-hidden="true">↗</span>
+            Заполнить заявку <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-up-right" /></svg>
           </button>
           <noscript><p>Чтобы заполнить заявку, включи JavaScript.</p></noscript>
         </div>
@@ -678,7 +691,7 @@
           <div class="order-wide">
             <details class="order-picker">
               <summary class="button">
-                Выбрать из меню <span aria-hidden="true">↘</span>
+                Выбрать из меню <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-down-right" /></svg>
               </summary>
               <div class="order-options"></div>
             </details>
@@ -695,7 +708,7 @@
           </label>
           <div class="order-wide">
             <button class="button" type="submit">
-              Проверить заявку <span aria-hidden="true">↗</span>
+              Проверить заявку <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-up-right" /></svg>
             </button>
             <p class="order-status" role="status"></p>
           </div>
@@ -732,7 +745,7 @@
             телефон условный
           </p>
           <a href="https://korotaev.space"
-            >Дизайн и разработка / K.Space <span aria-hidden="true">↗</span></a
+            >Дизайн и разработка / K.Space <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="#arrow-up-right" /></svg></a
           >
         </div>
       </div>

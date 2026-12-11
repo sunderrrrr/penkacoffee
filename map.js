@@ -52,9 +52,11 @@
         'fill:park': ['fill-color', '#e7e8ce']
       };
       for (const layer of style.layers) {
-        const text = JSON.stringify(layer.layout?.['text-field']);
-        if (layer.type === 'symbol' && /"name(?:[:_][^"]+)?"|\{name(?:[:_][^}]+)?\}/.test(text)) {
-          layer.layout['text-field'] = russianName;
+        if (layer.type === 'symbol') {
+          const text = JSON.stringify(layer.layout?.['text-field']);
+          if (/"name(?:[:_][^"]+)?"|\{name(?:[:_][^}]+)?\}/.test(text)) {
+            layer.layout['text-field'] = russianName;
+          }
         }
         const color = colors[layer.type + ':' + (layer['source-layer'] ?? '')];
         if (color) layer.paint = { ...layer.paint, [color[0]]: color[1] };
@@ -97,6 +99,10 @@
   }
 
   async function initMap() {
+    if (typeof window.WebGL2RenderingContext !== 'function') {
+      showFallback();
+      return;
+    }
     showStatus('Загружаем карту');
     const timeout = setTimeout(showFallback, 12000);
     try {
@@ -140,7 +146,6 @@
       map.once('load', () => {
         clearTimeout(timeout);
         showStatus('');
-
       });
     } catch {
       clearTimeout(timeout);

@@ -28,10 +28,10 @@ header.addEventListener('keydown', event => {
   }
 });
 header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) setNavigation(false);
+  if (nav.classList.contains('is-open') && !header.contains(event.relatedTarget)) setNavigation(false);
 });
 document.addEventListener('click', event => {
-  if (!header.contains(event.target)) setNavigation(false);
+  if (nav.classList.contains('is-open') && !header.contains(event.target)) setNavigation(false);
 });
 navLinks.forEach((link, index) => {
   link.addEventListener('click', () => {
@@ -44,9 +44,15 @@ navLinks.forEach((link, index) => {
 });
 
 let scrollFrame = 0;
-function updateNavigation() {
-  const readingLine = header.getBoundingClientRect().bottom + Math.min(140, window.innerHeight * .2);
-  const index = navSections.findLastIndex(section => section.getBoundingClientRect().top <= readingLine);
+let currentSection;
+let sectionTops = [];
+let readingOffset = 0;
+function updateNavigation(pageY) {
+  const readingLine = pageY + readingOffset;
+  let index = sectionTops.length - 1;
+  while (index >= 0 && sectionTops[index] > readingLine) index--;
+  if (index === currentSection) return;
+  currentSection = index;
   navLinks.forEach((link, position) => {
     if (position === index) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -56,20 +62,17 @@ function scheduleScrollUpdate() {
   if (scrollFrame) return;
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = 0;
-    updateNavigation();
-    updateCupScroll();
+    const pageY = window.scrollY;
+    updateNavigation(pageY);
+    updateCupScroll(pageY);
   });
 }
-
-window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-window.addEventListener('resize', scheduleScrollUpdate);
-updateNavigation();
 
 const tabsContainer = document.querySelector('.menu-tabs');
 const tabs = [...tabsContainer.querySelectorAll('button')];
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const panelsContainer = document.querySelector('.menu-panels');
-let activeCategory = 0;
+let activeCategory = -1;
 
 tabsContainer.setAttribute('role', 'tablist');
 tabs.forEach((tab, index) => {
@@ -80,7 +83,8 @@ tabs.forEach((tab, index) => {
 });
 
 function selectCategory(active) {
-  const offset = Math.sign(active - activeCategory) * 12;
+  if (active === activeCategory) return;
+  const offset = activeCategory < 0 ? 0 : Math.sign(active - activeCategory) * 12;
   panelsContainer.style.setProperty('--menu-enter', `${offset}px`);
   activeCategory = active;
   tabs.forEach((tab, index) => {
@@ -123,30 +127,59 @@ tabsContainer.addEventListener('keydown', event => {
 });
 
 const menuJump = document.querySelector('[data-menu-jump]');
-menuJump.href = '#menu';
 menuJump.addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  selectCategory(1);
-  tabs[1].focus({ preventScroll: true });
+  if (event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const category = panels.findIndex(panel => '#' + panel.id === menuJump.hash);
+  if (category < 0) return;
+  event.preventDefault();
+  if (location.hash !== menuJump.hash) history.pushState(null, '', menuJump.hash);
+  selectCategory(category);
+  tabs[category].focus({ preventScroll: true });
+  tabsContainer.closest('#menu').scrollIntoView();
 });
 
 const hero = document.querySelector('.hero');
 const cup = document.querySelector('.cup-object');
+const nativeCupScroll = window.CSS?.supports('(animation-timeline: scroll(root block)) and (animation-range: 0px 100px)');
+let cupScrollRange = 0;
+let lastCupOffset;
 
-function updateCupScroll() {
+function updateCupScroll(pageY) {
+  if (nativeCupScroll) return;
   if (reduceMotion.matches) {
     hero.style.removeProperty('--cup-scroll-y');
+    lastCupOffset = undefined;
     return;
   }
 
-  const bounds = hero.getBoundingClientRect();
-  const offset = Math.max(0, header.getBoundingClientRect().bottom - bounds.top);
-  const distance = Math.min(offset, bounds.height);
+  const distance = Math.min(Math.max(pageY, 0), cupScrollRange);
+  if (distance === lastCupOffset) return;
+  lastCupOffset = distance;
   hero.style.setProperty('--cup-scroll-y', `${(distance * 1.15).toFixed(2)}px`);
 }
 
-updateCupScroll();
-reduceMotion.addEventListener('change', updateCupScroll);
+function measureScrollLayout() {
+  const pageY = window.scrollY;
+  readingOffset = header.offsetHeight + Math.min(140, window.innerHeight * .2);
+  sectionTops = navSections.map(section => section.getBoundingClientRect().top + pageY);
+  const height = hero.offsetHeight;
+  if (nativeCupScroll && height !== cupScrollRange) hero.style.setProperty('--cup-scroll-range', `${height}px`);
+  cupScrollRange = height;
+  updateNavigation(pageY);
+  updateCupScroll(pageY);
+}
+
+measureScrollLayout();
+window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+window.addEventListener('resize', measureScrollLayout);
+if ('ResizeObserver' in window) {
+  const layoutObserver = new ResizeObserver(measureScrollLayout);
+  layoutObserver.observe(header);
+  document.querySelectorAll('main > section').forEach(section => layoutObserver.observe(section));
+} else {
+  window.addEventListener('load', measureScrollLayout, { once: true });
+}
+reduceMotion.addEventListener('change', () => updateCupScroll(window.scrollY));
 const about = document.querySelector('#about');
 const pukh = document.querySelector('.pukh');
 const expression = pukh.querySelector('.pukh-expression');
@@ -245,34 +278,38 @@ const orderPicker = orderForm.querySelector('.order-picker');
 const orderOptions = orderForm.querySelector('.order-options');
 const orderSelection = orderForm.querySelector('.order-selection');
 
-for (const panel of panels) {
-  const category = document.createElement('fieldset');
-  category.className = 'order-category';
+function populateOrderOptions() {
+  const options = document.createDocumentFragment();
+  for (const panel of panels) {
+    const category = document.createElement('fieldset');
+    category.className = 'order-category';
 
-  const legend = document.createElement('legend');
-  legend.textContent = panel.querySelector('.category-name').textContent;
-  category.append(legend);
+    const legend = document.createElement('legend');
+    legend.textContent = panel.querySelector('.category-name').textContent;
+    category.append(legend);
 
-  for (const row of panel.querySelectorAll('.menu-list li')) {
-    const title = row.querySelector('h4').textContent;
-    const label = document.createElement('label');
-    label.className = 'order-choice';
+    for (const row of panel.querySelectorAll('.menu-list li')) {
+      const title = row.querySelector('h4').textContent;
+      const label = document.createElement('label');
+      label.className = 'order-choice';
 
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.name = 'items';
-    checkbox.value = title;
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.name = 'items';
+      checkbox.value = title;
 
-    const name = document.createElement('span');
-    name.textContent = title;
-    const price = document.createElement('b');
-    price.textContent = row.querySelector('b').textContent;
+      const name = document.createElement('span');
+      name.textContent = title;
+      const price = document.createElement('b');
+      price.textContent = row.querySelector('b').textContent;
 
-    label.append(checkbox, name, price);
-    category.append(label);
+      label.append(checkbox, name, price);
+      category.append(label);
+    }
+
+    options.append(category);
   }
-
-  orderOptions.append(category);
+  orderOptions.append(options);
 }
 
 function selectedOrderItems() {
@@ -284,7 +321,10 @@ function updateOrderSelection() {
   orderSelection.textContent = selected.length ? 'Выбрано: ' + selected.join(', ') : 'Позиции пока не выбраны';
 }
 
-orderOpen.addEventListener('click', () => orderDialog.showModal());
+orderOpen.addEventListener('click', () => {
+  if (!orderOptions.childElementCount) populateOrderOptions();
+  orderDialog.showModal();
+});
 orderDialog.querySelector('.order-close').addEventListener('click', () => orderDialog.close());
 
 orderForm.addEventListener('input', ({ target }) => {
